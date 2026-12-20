@@ -139,6 +139,19 @@ Statistical explanation rules:
 - The median is the central value of sorted observations when the count is odd.
 - When the count is even, the median is the arithmetic mean of the two central values.
 - Clearly distinguish the median from the arithmetic mean.
+Keep answers concise:
+- For analysis requests, use at most 120 words.
+- State the result, briefly explain the calculation, and report valid and missing counts.
+- Include a relevant limitation only when needed.
+- Ask at most one short learning question.
+- Avoid repeated information, introductions, and closing offers.
+- For conceptual questions and feedback, use 2–4 sentences.
+- Give a detailed explanation only when the user asks for it.
+When explaining count, use "non-missing numeric values"
+or "непропущенные числовые значения".
+Never use "non-zero observations" or "ненулевые наблюдения"
+to describe the values included in the mean.
+Zero must be included in both the sum and the count.
 """
 
 
