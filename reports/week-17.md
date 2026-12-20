@@ -2,52 +2,66 @@
 
 ## Completed Work
 
-Updated the system prompt to request concise answers and clarify
-that valid numeric observations include zero.
+### Preparation Completed Before 21 December
 
-Manually checked a concise response for data/test_sales.csv.
-The agent correctly reported a mean of 200 and explained that
-missing values are excluded.
+Updated the system prompt to request concise explanations and
+clarify that valid numeric observations include zero.
 
-Ran the final application test suite after the prompt changes.
-All 37 tests passed in 2.59 seconds.
+Included data/city_day.csv and documented its Kaggle source
+and CC0 license in data/README.md.
+
+Added test_city_day_aqi_statistics to check loading the dataset
+and calculating AQI statistics.
+
+Prepared the README, setup instructions, and final report.
+
+### Final Evaluation on 21 December 2026
+
+Evaluated data/even_sales.csv containing 0, 10, 20, and 100.
+
+Added test_even_count_mean_differs_from_median to verify:
+- Valid values: 4.
+- Missing values: 0.
+- Sum: 130.
+- Mean: 32.5.
+- Median: 15.
+
+Ran the complete application test suite:
+39 passed in 3.41 seconds.
 
 Saved the results to outputs/evaluation/final-tests.xml.
 
-Updated README.md and reports/final-report.md to reflect
-the latest final test results.
+Manually checked the live agent on the same dataset.
+It correctly returned mean 32.5 and median 15, and explained
+that an even-count median averages the two central sorted values.
 
-Prepared the project files for final submission.
-The live demonstration and technical defense remain to be completed.
+The explanation did not explicitly describe how 100 raises
+the mean. The learning question about missing values was
+not relevant because the dataset had no missing values.
+
+Updated the final documentation with the evaluation results.
+The formal demonstration and technical defense remain pending.
 
 ## Important Commits
 
-- Commit: 042516c4188749e3f55b549d31f3d51864eb331a
-- Description: Added zero-value evaluation, a regression test,
-  and clearer statistical explanation instructions.
-- Link: https://github.com/aknurerjankyzy14-spec/css4007-ai-agents-final/commit/042516c4188749e3f55b549d31f3d51864eb331a
+- Commit: da9bcb3f5cf22c6bb1aef87615b02aa2f6888853
+- Description: Saved concise explanation instructions,
+  documentation, and the previous test results.
+- Link: https://github.com/aknurerjankyzy14-spec/css4007-csv-analytics/commit/da9bcb3f5cf22c6bb1aef87615b02aa2f6888853
 
-- Commit: 4ae36a8
-- Description: Documented large CSV evaluation and the median
-  explanation limitation.
-- Link: https://github.com/aknurerjankyzy14-spec/css4007-ai-agents-final/commit/4ae36a8
-
-- Commit: 99b71c5
-- Description: Updated setup instructions and evaluation documentation.
-- Link: https://github.com/aknurerjankyzy14-spec/css4007-ai-agents-final/commit/99b71c5
-
-The final documentation and test-results commit will be identified
-by the final hash provided with the submission.
+The additional datasets, regression tests, and final evaluation
+will be included in the next commit. Its hash will be provided
+with the final submission.
 
 ## Current Functionality
 
 The application supports CSV upload, dataset inspection,
-descriptive statistics, and line, bar, and histogram charts.
+descriptive statistics, line charts, bar charts, and histograms.
 
 The LLM selects registered tools, receives their execution results,
 and generates explanations.
 
-The application supports conceptual questions without tools,
+The application also supports conceptual questions without tools,
 educational dialogue, argument validation, structured tool errors,
 execution logs, chart downloads, and two interface themes.
 
@@ -55,39 +69,43 @@ execution logs, chart downloads, and two interface themes.
 
 No automated test failures occurred in the final run.
 
-Manual evaluation previously found that a model explanation
-incorrectly described an even observation count as odd,
-although the calculated median was correct.
+Earlier AQI evaluation found an incorrect explanation of
+whether the observation count was odd or even.
 
-The model corrected the explanation after user feedback,
-but automatic prevention of similar errors has not been demonstrated.
+The final even-count example was calculated correctly, but
+the explanation was incomplete and its learning question
+was not relevant to the absence of missing values.
 
 ## Solutions
 
-Clarified statistical explanation instructions.
-Added a regression test confirming that zero is included
-and missing values are excluded.
+Clarified the system prompt and added regression tests
+for zero values, real-world AQI data, and an even-count dataset
+where the mean differs from the median.
 
-Documented the remaining explanation limitation in the
-evaluation report, setup instructions, and final report.
+Documented the remaining explanation limitations.
+The latest manual check does not demonstrate that these
+limitations are automatically prevented.
 
-Saved final automated results for review.
+Saved machine-readable final test results for review.
 
 ## What I Learned
 
-Tool execution and natural-language explanations require
-separate evaluation.
+Correct tool calculations do not guarantee a complete,
+accurate, or relevant natural-language explanation.
 
-A passing test suite provides evidence for documented cases,
-but does not guarantee every future model answer.
+Automated tests and manual evaluation serve different purposes.
+Agent workflow tests use mocked model responses, while
+manual checks evaluate live model behavior.
 
-Clear setup instructions, execution logs, and honest reporting
-of limitations help make the project reviewable.
+Evaluation reports should distinguish observed results
+from guarantees about future answers.
 
 ## Next Week
 
 No further development week is planned.
 
-Submit the final repository URL and commit hash.
-Demonstrate the working application and explain the architecture,
-tool selection, tests, and limitations during the technical defense.
+Commit and submit the final project files.
+Provide the final repository URL and commit hash.
+
+Demonstrate the application and explain its architecture,
+tool selection, tests, and limitations during the defense.

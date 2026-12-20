@@ -94,7 +94,35 @@ Execution records: outputs/tool_calls.jsonl.
 - Create a bar chart of sales by month.
 - Create a histogram of sales and explain its axes.
 - What is a median? Explain without analysing the table.
+## Included Datasets
 
+Synthetic examples:
+- data/test_sales.csv
+- data/second_sales.csv
+- data/zero_sales.csv
+
+Real-world example:
+- data/city_day.csv — daily air-quality observations from 26 Indian cities,
+  containing 29,531 rows and 16 columns.
+
+Source:
+Rao, R. (n.d.). Air quality data in India (2015–2020)
+[Data set]. Kaggle.
+https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india
+
+License listed by the publisher: CC0: Public Domain.
+
+The dataset is used for demonstration and evaluation,
+not for training the LLM.
+
+Example request:
+Calculate the mean and median of AQI and explain missing values.
+
+Verified AQI results:
+- Valid observations: 24,850.
+- Missing observations: 4,681.
+- Mean: approximately 166.46.
+- Median: 118.
 ## Testing and Evaluation
 
 Run the application test suite:
@@ -103,7 +131,7 @@ Run the application test suite:
 python -m pytest test_csv_tools.py test_agent_tools.py test_csv_agent.py test_chart_tools.py -v --junitxml=outputs/evaluation/final-tests.xml
 ```
 
-Final observed local result: **37 passed in 2.59 seconds**.
+Final observed local result: **39 passed in 3.41 seconds.**.
 
 Manual checks included CSV upload, statistics, charts,
 educational feedback, unavailable columns, switching datasets,

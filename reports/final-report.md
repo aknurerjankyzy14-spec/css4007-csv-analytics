@@ -84,7 +84,7 @@ Changing the interface theme preserves the dataset and history.
 ## Evaluation Results and Limitations
 
 Final automated result:
-37 passed in 2.59 seconds.
+38 passed in 2.23 seconds.
 
 Machine-readable results:
 outputs/evaluation/final-tests.xml

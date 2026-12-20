@@ -201,7 +201,16 @@ After user correction, the agent correctly explained that
 the median uses the 12,425th and 12,426th sorted observations.
 
 This limitation is documented in reports/week-16.md.
-The external dataset is not included in the repository.
+The air-quality dataset is included as data/city_day.csv.
+
+Example request:
+Calculate the mean and median of AQI and explain missing values.
+
+Verified results:
+- Valid AQI observations: 24,850.
+- Missing AQI observations: 4,681.
+- Mean AQI: approximately 166.46.
+- Median AQI: 118.
 
 ## Logs and Output Files
 

@@ -110,3 +110,32 @@ def test_statistics_include_zero():
     assert result["mean"] == 100.0
     assert result["median"] == 100.0
     assert result["min"] == 0.0
+def test_city_day_aqi_statistics():
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parent / "data" / "city_day.csv"
+    dataframe = load_dataset(path)
+
+    assert dataframe.shape == (29531, 16)
+
+    result = calculate_statistics(dataframe, "AQI")
+
+    assert result["total_rows"] == 29531
+    assert result["count"] == 24850
+    assert result["missing"] == 4681
+    assert result["sum"] == pytest.approx(4136620.0)
+    assert result["mean"] == pytest.approx(166.4635814889336)
+    assert result["median"] == 118.0
+
+def test_even_count_mean_differs_from_median():
+        dataframe = pd.DataFrame({
+            "sales": [0, 10, 20, 100],
+        })
+
+        result = calculate_statistics(dataframe, "sales")
+
+        assert result["count"] == 4
+        assert result["missing"] == 0
+        assert result["sum"] == 130.0
+        assert result["mean"] == 32.5
+        assert result["median"] == 15.0
