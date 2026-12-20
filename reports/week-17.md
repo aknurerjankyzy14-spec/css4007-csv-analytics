@@ -2,14 +2,20 @@
 
 ## Completed Work
 
-Ran the final application test suite.
-All 37 tests passed in 6.86 seconds.
+Updated the system prompt to request concise answers and clarify
+that valid numeric observations include zero.
+
+Manually checked a concise response for data/test_sales.csv.
+The agent correctly reported a mean of 200 and explained that
+missing values are excluded.
+
+Ran the final application test suite after the prompt changes.
+All 37 tests passed in 2.59 seconds.
 
 Saved the results to outputs/evaluation/final-tests.xml.
 
-Prepared the project overview in README.md and completed
-reports/final-report.md with architecture, functionality,
-evaluation results, limitations, and AI assistance disclosure.
+Updated README.md and reports/final-report.md to reflect
+the latest final test results.
 
 Prepared the project files for final submission.
 The live demonstration and technical defense remain to be completed.

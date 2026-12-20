@@ -103,7 +103,7 @@ Run the application test suite:
 python -m pytest test_csv_tools.py test_agent_tools.py test_csv_agent.py test_chart_tools.py -v --junitxml=outputs/evaluation/final-tests.xml
 ```
 
-Final observed local result: **37 passed in 6.86 seconds**.
+Final observed local result: **37 passed in 2.59 seconds**.
 
 Manual checks included CSV upload, statistics, charts,
 educational feedback, unavailable columns, switching datasets,
